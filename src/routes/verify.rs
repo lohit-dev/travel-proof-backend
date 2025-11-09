@@ -20,15 +20,26 @@ pub struct VerifyResp {
 
 #[derive(Deserialize)]
 pub struct CheckVerifyQuery {
-    pub file_hash: String,
+    /// Can be either a file hash or transaction hash
+    pub query: String,
 }
 
 #[derive(Serialize)]
 pub struct CheckVerifyResp {
     pub verified: bool,
     pub document: Option<Document>,
-    pub tx_hash: Option<String>,
-    pub block_number: Option<u64>,
+    pub transaction: Option<TransactionDetails>,
+    pub query_type: String, // "file_hash" or "tx_hash"
+}
+
+#[derive(Serialize)]
+pub struct TransactionDetails {
+    pub tx_hash: String,
+    pub block_number: u64,
+    pub explorer_url: String,
+    pub pallet: String,
+    pub method: String,
+    pub status: String, // "success" or "failed"
 }
 
 pub fn router() -> Router {
@@ -81,31 +92,108 @@ async fn submit(
 
 async fn check_verification(
     Extension(db): Extension<PgPool>,
+    Extension(config): Extension<Config>,
     Json(req): Json<CheckVerifyQuery>,
 ) -> Result<impl IntoResponse, AppError> {
-    let document = sqlx::query_as::<_, Document>(
-        "SELECT id, user_id, file_name, file_hash, document_type, verified, created_at FROM documents WHERE file_hash = $1"
-    )
-    .bind(&req.file_hash)
-    .fetch_optional(&db)
-    .await?;
+    let query = req.query.trim();
 
-    if let Some(doc) = document {
-        let tx_hash = doc.tx_hash.clone();
-        let block_number = doc.block_number.map(|n| n as u64);
+    // Determine if it's a transaction hash (starts with 0x and is 66 chars) or file hash
+    let is_tx_hash = query.starts_with("0x") && query.len() == 66;
 
-        Ok(Json(CheckVerifyResp {
-            verified: doc.verified,
-            document: Some(doc),
-            tx_hash,
-            block_number,
-        }))
+    if is_tx_hash {
+        // Query by transaction hash - search database for matching tx_hash
+        let document = sqlx::query_as::<_, Document>(
+            "SELECT id, user_id, file_name, file_hash, document_type, verified, created_at, tx_hash, block_number FROM documents WHERE tx_hash = $1"
+        )
+        .bind(query)
+        .fetch_optional(&db)
+        .await?;
+
+        if let Some(doc) = document {
+            let block_number = doc.block_number.map(|n| n as u64);
+            let explorer_url = block_number
+                .map(|block| crate::utils::get_explorer_url(&config.blockchain.node_url, block));
+
+            let transaction =
+                if let (Some(block_num), Some(explorer)) = (block_number, explorer_url) {
+                    Some(TransactionDetails {
+                        tx_hash: query.to_string(),
+                        block_number: block_num,
+                        explorer_url: explorer,
+                        pallet: "System".to_string(),
+                        method: "remark".to_string(),
+                        status: if doc.verified {
+                            "success".to_string()
+                        } else {
+                            "pending".to_string()
+                        },
+                    })
+                } else {
+                    None
+                };
+
+            Ok(Json(CheckVerifyResp {
+                verified: doc.verified,
+                document: Some(doc),
+                transaction,
+                query_type: "tx_hash".into(),
+            }))
+        } else {
+            // Transaction hash not found in database
+            Ok(Json(CheckVerifyResp {
+                verified: false,
+                document: None,
+                transaction: None,
+                query_type: "tx_hash".into(),
+            }))
+        }
     } else {
-        Ok(Json(CheckVerifyResp {
-            verified: false,
-            document: None,
-            tx_hash: None,
-            block_number: None,
-        }))
+        // Query by file hash
+        let document = sqlx::query_as::<_, Document>(
+            "SELECT id, user_id, file_name, file_hash, document_type, verified, created_at, tx_hash, block_number FROM documents WHERE file_hash = $1"
+        )
+        .bind(query)
+        .fetch_optional(&db)
+        .await?;
+
+        if let Some(doc) = document {
+            let tx_hash = doc.tx_hash.clone();
+            let block_number = doc.block_number.map(|n| n as u64);
+            let explorer_url = block_number
+                .map(|block| crate::utils::get_explorer_url(&config.blockchain.node_url, block));
+
+            let transaction = if let (Some(tx), Some(block_num), Some(explorer)) =
+                (tx_hash, block_number, explorer_url)
+            {
+                Some(TransactionDetails {
+                    tx_hash: tx,
+                    block_number: block_num,
+                    explorer_url: explorer,
+                    pallet: "System".to_string(),
+                    method: "remark".to_string(),
+                    status: if doc.verified {
+                        "success".to_string()
+                    } else {
+                        "pending".to_string()
+                    },
+                })
+            } else {
+                None
+            };
+
+            Ok(Json(CheckVerifyResp {
+                verified: doc.verified,
+                document: Some(doc),
+                transaction,
+                query_type: "file_hash".into(),
+            }))
+        } else {
+            Ok(Json(CheckVerifyResp {
+                verified: false,
+                document: None,
+                transaction: None,
+                query_type: "file_hash".into(),
+            }))
+        }
     }
 }
