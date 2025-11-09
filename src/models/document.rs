@@ -12,9 +12,13 @@ pub struct Document {
     pub document_type: String,
     pub verified: bool,
     pub created_at: DateTime<Utc>,
+    #[sqlx(default)]
+    pub tx_hash: Option<String>,
+    #[sqlx(default)]
+    pub block_number: Option<i64>,
 }
 
-#[derive(Serialize, Deserialize)]
+#[derive(Serialize, Deserialize, Debug, Clone, Copy)]
 pub enum DocumentType {
     #[serde(rename = "passport")]
     Passport,
@@ -24,4 +28,15 @@ pub enum DocumentType {
     NationalID,
     #[serde(rename = "other")]
     Other,
+}
+
+impl ToString for DocumentType {
+    fn to_string(&self) -> String {
+        match self {
+            DocumentType::Passport => "passport".to_string(),
+            DocumentType::DriverLicense => "driver_license".to_string(),
+            DocumentType::NationalID => "national_id".to_string(),
+            DocumentType::Other => "other".to_string(),
+        }
+    }
 }

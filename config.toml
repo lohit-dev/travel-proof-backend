@@ -6,7 +6,14 @@ host = "0.0.0.0"
 port = 8080
 
 [blockchain]
-node_url = "wss://rpc.polkadot.io"
+node_url = "wss://testnet-passet-hub.polkadot.io"
+# Optional: Set a signer seed for transactions
+# Supports:
+#   1. Mnemonic phrase (12 or 24 words): "word1 word2 ... word12"
+#   2. Derivation path: "//Alice", "//Bob", etc.
+#   3. Hex seed (64 chars): "0x..." or raw hex
+# Leave empty to use Alice's dev account
+# signer_seed = "your twelve word mnemonic phrase here"
 
 [logging]
 level = "info"

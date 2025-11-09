@@ -1,0 +1,3 @@
+ALTER TABLE documents ADD COLUMN IF NOT EXISTS tx_hash TEXT;
+ALTER TABLE documents ADD COLUMN IF NOT EXISTS block_number BIGINT;
+

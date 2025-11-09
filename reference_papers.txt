@@ -1,0 +1,395 @@
+================================================================================
+REFERENCE PAPERS FOR TRAVEL PROOF PROJECT
+Polkadot Hackathon (Web3 Builders) - Web3 Identity / DeFi Integration
+Final Year Project References
+================================================================================
+
+This document contains academic papers and research references relevant to the
+Travel Proof project, which implements a decentralized system for proving and
+verifying travel history using Verifiable Credentials (VCs) and blockchain-based
+attestations on Polkadot/Substrate.
+
+================================================================================
+1. FOUNDATIONAL STANDARDS & SPECIFICATIONS
+================================================================================
+
+[1] W3C Verifiable Credentials Data Model 1.0
+    Authors: Manu Sporny, Dave Longley, et al.
+    Organization: World Wide Web Consortium (W3C)
+    Year: 2019
+    Type: W3C Recommendation
+    URL: https://www.w3.org/TR/vc-data-model/
+    Relevance: Core standard for implementing Verifiable Credentials in the
+               Travel Proof system. Defines the data model and protocols for
+               expressing verifiable information on the web.
+
+[2] W3C Decentralized Identifiers (DIDs) v1.0
+    Authors: Manu Sporny, Drummond Reed, et al.
+    Organization: World Wide Web Consortium (W3C)
+    Year: 2022
+    Type: W3C Recommendation
+    URL: https://www.w3.org/TR/did-core/
+    Relevance: Foundational specification for Decentralized Identifiers used
+               in the Travel Proof identity stack. Essential for understanding
+               DID structure and resolution mechanisms.
+
+================================================================================
+2. DECENTRALIZED IDENTITY & VERIFIABLE CREDENTIALS - SURVEYS & FRAMEWORKS
+================================================================================
+
+[3] A Survey on Decentralized Identifiers and Verifiable Credentials
+    Authors: Carlo Mazzocca, Abbas Acar, Selcuk Uluagac, Rebecca Montanari,
+             Paolo Bellavista, Mauro Conti
+    Year: 2024
+    Publication: arXiv preprint arXiv:2402.02455
+    URL: https://arxiv.org/abs/2402.02455
+    Relevance: Comprehensive survey covering DID and VC applications, challenges,
+               and future research directions. Provides theoretical foundation
+               for the Travel Proof architecture.
+
+[4] A Scalable, Privacy-Preserving Decentralized Identity and Verifiable Data
+    Sharing Framework based on Zero-Knowledge Proofs
+    Authors: Hui Yuan
+    Year: 2025
+    Publication: arXiv preprint arXiv:2510.09715
+    URL: https://arxiv.org/abs/2510.09715
+    Relevance: Directly addresses privacy-preserving credential verification
+               using ZKPs, which aligns with Travel Proof's goal of proving
+               authenticity without leaking personal information.
+
+[5] Distributed-Ledger-based Authentication with Decentralized Identifiers and
+    Verifiable Credentials
+    Authors: Zoltán András Lux, et al.
+    Year: 2020
+    Publication: arXiv preprint arXiv:2006.04754
+    URL: https://arxiv.org/abs/2006.04754
+    Relevance: Technical implementation details for decentralized authentication
+               systems using DIDs and VCs on distributed ledgers, relevant for
+               the Travel Proof backend architecture.
+
+[6] Digital Identities and Verifiable Credentials
+    Authors: Various
+    Year: 2021
+    Publication: PMC (PubMed Central)
+    URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC8488925/
+    Relevance: Discusses evolution of decentralized digital identities and
+               verifiable credentials, providing context for Travel Proof's
+               application domain.
+
+================================================================================
+3. SELF-SOVEREIGN IDENTITY (SSI) SYSTEMS
+================================================================================
+
+[7] Towards a Trustful Digital World: Exploring Self-Sovereign Identity
+    Ecosystems
+    Authors: Gabriella Laatikainen, et al.
+    Year: 2021
+    Publication: arXiv preprint arXiv:2105.15131
+    URL: https://arxiv.org/abs/2105.15131
+    Relevance: Explores SSI ecosystem components and outcomes, foundational
+               for understanding the identity stack used in Travel Proof.
+
+[8] Health Passport: A Blockchain-Based PHR-Integrated Self-Sovereign Identity
+    System
+    Authors: Merlin George, Anu Mary Chacko
+    Year: 2023
+    Publication: Frontiers in Blockchain, Volume 6
+    URL: https://www.frontiersin.org/journals/blockchain/articles/10.3389/fbloc.2023.1075083/full
+    Relevance: Demonstrates SSI implementation for travel-related credentials
+               (health passports), directly applicable to Travel Proof's use
+               case of verifying travel history and status.
+
+[9] Blockchain for Migrants: Promoting Self-Sovereign Identity and Financial
+    Inclusion
+    Authors: Various
+    Year: 2024
+    Publication: Preprints.org
+    URL: https://www.preprints.org/manuscript/202412.0295/v1
+    Relevance: Addresses identity documentation challenges using blockchain SSI,
+               relevant to Travel Proof's visa/immigration use cases.
+
+================================================================================
+4. PRIVACY-PRESERVING CREDENTIAL SYSTEMS
+================================================================================
+
+[10] A Verifiable Credentials System with Privacy-Preserving Based on Blockchain
+     Authors: Various
+     Year: Various
+     Publication: Scientific Research Publishing
+     URL: https://www.scirp.org/journal/paperinformation.aspx?paperid=115526
+     Relevance: Discusses blockchain-based VC systems with privacy preservation,
+                aligning with Travel Proof's privacy goals.
+
+[11] Signature-less Verifiable Credential-based Authentication (SLVC-DIDA)
+     Authors: Various
+     Year: 2025
+     Publication: arXiv preprint arXiv:2501.11052
+     URL: https://arxiv.org/abs/2501.11052
+     Relevance: Proposes decentralized identity authentication framework
+                eliminating traditional PKI, relevant for Travel Proof's
+                trustless verification approach.
+
+[12] Anonymous Authentication in Vehicular Networks Using Blockchain and
+     Zero-Knowledge Proofs
+     Authors: Various
+     Year: 2025
+     Publication: Springer
+     URL: https://link.springer.com/article/10.1007/s11227-025-07912-5
+     Relevance: Demonstrates privacy-preserving authentication using blockchain
+                and ZKPs, applicable to Travel Proof's privacy-preserving
+                verification mechanisms.
+
+[13] BioZero: Privacy-Preserving Biometric Authentication on Blockchain
+     Authors: Various
+     Year: 2024
+     Publication: arXiv preprint arXiv:2409.17509
+     URL: https://arxiv.org/abs/2409.17509
+     Relevance: Privacy-preserving authentication protocol on blockchain,
+                provides insights into protecting personal data while ensuring
+                authenticity.
+
+[14] A Zero-Knowledge Proof-Enabled Blockchain-Based Academic Record Verification
+     System
+     Authors: Juan Alamrio Berrios Moya, John Ayoade, Md Ashraf Uddin
+     Year: 2025
+     Publication: Sensors (MDPI), PMC
+     URL: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12158337/
+     Relevance: Demonstrates ZKP-based credential verification system, analogous
+                to Travel Proof's approach for verifying travel credentials
+                without exposing sensitive data.
+
+================================================================================
+5. BLOCKCHAIN IN TRAVEL & TOURISM INDUSTRY
+================================================================================
+
+[15] Blockchain Technology in Travel: Ensuring Trust and Transparency
+     Authors: Shinu Pushpan
+     Year: 2024
+     Publication: International Journal of Research in Computer Applications and
+                  Information Technology (IJRCAIT)
+     URL: https://ijrcait.com/index.php/home/article/view/IJRCAIT_07_02_184
+     Relevance: Examines blockchain solutions for trust and transparency in
+                travel industry, directly relevant to Travel Proof's domain.
+
+[16] A Blockchain-Based Decentralized Booking System
+     Authors: Various
+     Year: Various
+     Publication: Knowledge Engineering Review (Cambridge)
+     URL: https://www.cambridge.org/core/journals/knowledge-engineering-review/article/blockchainbased-decentralized-booking-system/76E6120CD8E304139F02D3FBF1FEBFAD
+     Relevance: Discusses decentralized booking systems using blockchain,
+                relevant to Travel Proof's integration with travel services.
+
+[17] The Impact of Blockchain Technology Adoption on Tourism Industry: A
+     Systematic Literature Review
+     Authors: Various
+     Year: 2024
+     Publication: Sustainability (MDPI)
+     URL: https://www.mdpi.com/2071-1050/14/12/7383
+     Relevance: Systematic review of blockchain adoption in tourism, provides
+                context for Travel Proof's industry relevance.
+
+[18] The Role of Blockchain Technology in the Tourism Industry: Analyzing the
+     Factors Affecting Its Adoption
+     Authors: Various
+     Year: 2024
+     Publication: Springer
+     URL: https://link.springer.com/article/10.1007/s11135-024-01836-7
+     Relevance: Examines factors influencing blockchain adoption in tourism,
+                relevant for understanding Travel Proof's market potential.
+
+[19] Design of Blockchain-based Travel Rule Compliance System
+     Authors: Chaehyeon Lee, et al.
+     Year: 2022
+     Publication: arXiv preprint arXiv:2204.13508
+     URL: https://arxiv.org/abs/2204.13508
+     Relevance: Proposes blockchain-based system for travel rule compliance,
+                demonstrates blockchain applications in travel regulation.
+
+[20] Design of a Vaccine Passport Validation System Using Blockchain-based
+     Architecture: Development Study
+     Authors: Lee HA, Wu WC, Kung HH, Udayasankaran JG, Wei YC, Kijsanayotin B,
+              Marcelo AB, Hsu CY
+     Year: 2022
+     Publication: JMIR Public Health and Surveillance
+     URL: https://publichealth.jmir.org/2022/4/e32411/
+     Relevance: Blockchain-based credential validation for travel purposes
+                (health credentials), directly applicable to Travel Proof's
+                verification mechanisms.
+
+================================================================================
+6. DECENTRALIZED IDENTITY MANAGEMENT SYSTEMS
+================================================================================
+
+[21] Blockchain-Based Decentralized Identity Management System with AI and
+     Merkle Trees
+     Authors: Various
+     Year: 2025
+     Publication: Computers (MDPI)
+     URL: https://www.mdpi.com/2073-431X/14/7/289
+     Relevance: Combines blockchain, AI, and Merkle Trees for identity
+                management, relevant to Travel Proof's storage architecture
+                (metadata off-chain, hashes on-chain).
+
+[22] Efficient and Stable Identity Authentication for IoVs Using Hierarchical
+     Blockchain and Fog Computing
+     Authors: Various
+     Year: 2023
+     Publication: arXiv preprint arXiv:2305.17377
+     URL: https://arxiv.org/abs/2305.17377
+     Relevance: Decentralized identity authentication system emphasizing
+                efficiency and stability, relevant for Travel Proof's backend
+                infrastructure.
+
+[23] Roaming Service for Electric Vehicle Charging Using Blockchain-Based
+     Digital Identity
+     Authors: Various
+     Year: 2021
+     Publication: Energies (MDPI)
+     URL: https://www.mdpi.com/1996-1073/14/6/1686
+     Relevance: Demonstrates blockchain-based digital identity for cross-platform
+                services, relevant to Travel Proof's interoperability goals.
+
+[24] A Novel Authentication Scheme Based on Verifiable Credentials Using Digital
+     Identity in the Context of Web 3.0
+     Authors: Various
+     Year: 2024
+     Publication: Electronics (MDPI)
+     URL: https://www.mdpi.com/2079-9292/13/6/1137
+     Relevance: Authentication scheme using VCs in Web 3.0 context, aligns with
+                Travel Proof's Web3 identity focus.
+
+================================================================================
+7. PRIVACY-PRESERVING BLOCKCHAIN SYSTEMS
+================================================================================
+
+[25] A Blockchain Empowered and Privacy Preserving Digital Contact Tracing
+     Platform
+     Authors: Various
+     Year: 2021
+     Publication: PMC (PubMed Central)
+     URL: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7953462/
+     Relevance: Privacy-preserving blockchain platform with decentralized
+                identity management, demonstrates privacy-preserving techniques
+                applicable to Travel Proof.
+
+[26] B-Ride: Privacy-Preserving Ride Sharing on Blockchain
+     Authors: Various
+     Year: 2019
+     Publication: arXiv preprint arXiv:1906.09968
+     URL: https://arxiv.org/abs/1906.09968
+     Relevance: Privacy-preserving blockchain service with trust and payment
+                mechanisms, relevant to Travel Proof's reward layer and
+                on-chain reputation system.
+
+[27] A Consortium Blockchain-Based Secure and Trusted Electronic Portfolio
+     Management Scheme
+     Authors: Various
+     Year: 2022
+     Publication: PMC (PubMed Central)
+     URL: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8839319/
+     Relevance: Secure portfolio management using blockchain and VCs, relevant
+                for Travel Proof's credential management and storage.
+
+================================================================================
+8. ACADEMIC & CREDENTIAL VERIFICATION SYSTEMS (ANALOGOUS APPLICATIONS)
+================================================================================
+
+[28] A Decentralized Framework for Ethical Authorship Validation in Academic
+     Publishing: Leveraging Self-Sovereign Identity and Blockchain Technology
+     Authors: Kamal Al-Sabahi, Yousuf Khamis Al Mabsali
+     Year: 2025
+     Publication: arXiv preprint arXiv:2508.01913
+     URL: https://arxiv.org/abs/2508.01913
+     Relevance: Decentralized framework using SSI and blockchain for verifying
+                credentials (authorship), demonstrates methodologies applicable
+                to travel credential verification.
+
+================================================================================
+9. FACTORS INFLUENCING BLOCKCHAIN ADOPTION
+================================================================================
+
+[29] Factors Influencing the Acceptance of Blockchain Technology in the Tourism
+     Industry
+     Authors: Various
+     Year: 2024
+     Publication: Springer
+     URL: https://link.springer.com/chapter/10.1007/978-3-031-51038-0_98
+     Relevance: Investigates acceptance factors for blockchain in tourism,
+                provides context for Travel Proof's market adoption potential.
+
+================================================================================
+10. WEB3 IDENTITY & ORACLE INTEGRATION
+================================================================================
+
+[30] Self-Sovereign Identity on Oracle Blockchain with Privacy-Enhanced
+     Verifiable Credentials
+     Authors: Adrian Ross
+     Year: 2025
+     Publication: Oracle Blog
+     URL: https://blogs.oracle.com/blockchain/privacyenhanced-verifiable-credentials
+     Relevance: Practical implementation insights for SSI with privacy-enhanced
+                VCs, provides technical guidance for Travel Proof development.
+
+================================================================================
+HOW THESE PAPERS RELATE TO TRAVEL PROOF PROJECT
+================================================================================
+
+The papers above address key aspects of the Travel Proof system:
+
+1. FOUNDATIONAL STANDARDS (Papers 1-2):
+   - Provide W3C standards for DIDs and VCs that Travel Proof implements
+
+2. PRIVACY & VERIFICATION (Papers 3-6, 10-14, 25-27):
+   - Address privacy-preserving credential verification without leaking personal
+     information (core Travel Proof goal)
+   - Zero-knowledge proofs for proving authenticity without data exposure
+
+3. TRAVEL DOMAIN APPLICATIONS (Papers 15-20):
+   - Demonstrate blockchain applications specifically in travel/tourism industry
+   - Show real-world use cases similar to Travel Proof (health passports,
+     booking systems, compliance)
+
+4. IDENTITY ARCHITECTURE (Papers 7-9, 21-24):
+   - Self-sovereign identity systems and decentralized identity management
+   - Technical architectures for DID/VC implementation
+
+5. REWARD & REPUTATION LAYERS (Papers 26, 28):
+   - Blockchain-based reward systems and on-chain reputation mechanisms
+   - Relevant to Travel Proof's DeFi integration and "Proof of Exploration"
+
+================================================================================
+CITATION FORMAT FOR ACADEMIC SUBMISSION
+================================================================================
+
+When citing these papers in your final year project report, use appropriate
+citation styles (IEEE, ACM, APA, etc.). Example formats:
+
+IEEE Format:
+[1] M. Sporny et al., "Verifiable Credentials Data Model 1.0," W3C Recommendation,
+    2019. [Online]. Available: https://www.w3.org/TR/vc-data-model/
+
+[2] C. Mazzocca et al., "A Survey on Decentralized Identifiers and Verifiable
+    Credentials," arXiv preprint arXiv:2402.02455, 2024.
+
+[3] M. George and A. M. Chacko, "Health Passport: A Blockchain-Based PHR-Integrated
+    Self-Sovereign Identity System," Frontiers in Blockchain, vol. 6, 2023.
+
+================================================================================
+NOTES FOR HACKATHON SUBMISSION
+================================================================================
+
+For the Polkadot Hackathon submission, emphasize:
+- Papers 1-2: Standards compliance (W3C DID/VC)
+- Papers 4, 12-14: Privacy-preserving verification (ZKPs)
+- Papers 15-20: Travel industry blockchain applications
+- Papers 7-9: Self-sovereign identity implementation
+- Papers 26, 28: DeFi integration and on-chain reputation
+
+These demonstrate that Travel Proof addresses real research problems and builds
+upon established academic work in decentralized identity, privacy-preserving
+credentials, and blockchain applications in travel.
+
+================================================================================
+END OF REFERENCES
+================================================================================
+
