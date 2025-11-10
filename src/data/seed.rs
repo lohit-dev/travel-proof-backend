@@ -1,12 +1,15 @@
+use crate::config::Config;
 use chrono::Utc;
-use sqlx::{postgres::PgPoolOptions, Row};
+use sqlx::{Row, postgres::PgPoolOptions};
 use uuid::Uuid;
+
+/// Intended to be run seperately - add --bin tag to run this
 
 #[tokio::main(flavor = "current_thread")]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
     // Load config
-    let config = travel_proof_backend::config::Config::from_file("config.toml")
-        .map_err(|e| format!("Failed to load config: {}", e))?;
+    let config =
+        Config::from_file("config.toml").map_err(|e| format!("Failed to load config: {}", e))?;
 
     // Connect to database
     let pool = PgPoolOptions::new()
@@ -24,7 +27,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let user = sqlx::query(
         "INSERT INTO users (id, address) VALUES ($1, $2) 
          ON CONFLICT (address) DO UPDATE SET address = $2 
-         RETURNING id"
+         RETURNING id",
     )
     .bind(user_id)
     .bind(test_user_address)
@@ -35,12 +38,10 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         row.try_get::<Uuid, _>("id")?
     } else {
         // If no row returned, fetch the existing user
-        let existing_user = sqlx::query(
-            "SELECT id FROM users WHERE address = $1"
-        )
-        .bind(test_user_address)
-        .fetch_one(&pool)
-        .await?;
+        let existing_user = sqlx::query("SELECT id FROM users WHERE address = $1")
+            .bind(test_user_address)
+            .fetch_one(&pool)
+            .await?;
         existing_user.try_get::<Uuid, _>("id")?
     };
 
@@ -101,4 +102,3 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     Ok(())
 }
-
